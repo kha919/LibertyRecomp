@@ -45,7 +45,6 @@ using namespace rex::literals;
 
 constexpr uint32_t kGta4TitleId = 0x545407F2;
 constexpr uint32_t kRequiredTargetVersion = 0x00000805;
-constexpr uint64_t kRequiredBaseXexXxh3 = 2823947441600373906ULL;
 constexpr std::string_view kRequiredPatchSha256 =
     "480aee5e2b42707791e7571bb8407c5bb3f6c7534f07f9beb426db4cfc648fd3";
 constexpr std::string_view kEmbeddedTargetXexSha256 =
@@ -864,11 +863,6 @@ bool ValidateInstalledPair(const std::filesystem::path& game_root, std::string& 
 
   if (base.version == kRequiredTargetVersion && HashBytes(base_bytes) == kEmbeddedTargetXexSha256) {
     return true;
-  }
-
-  if (XXH3_64bits(base_bytes.data(), base_bytes.size()) != kRequiredBaseXexXxh3) {
-    reason = "default.xex does not match GTA IV USA retail 1.00.";
-    return false;
   }
 
   const auto patch_path = game_root / "default.xexp";
